@@ -1,0 +1,198 @@
+.panel {
+  width: 280px;
+  height: 100vh;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  animation: slideIn var(--transition-slow) ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.projectHeader {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.projectName {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.projectActions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.projectHeader:hover .projectActions {
+  opacity: 1;
+}
+
+.sprintsSection {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sprintsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.sprintsLabel {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.sprintList {
+  flex: 1;
+  padding: 0 8px;
+}
+
+.sprintItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  transition: all var(--transition-fast);
+  margin-bottom: 2px;
+}
+
+.sprintItem:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.selectedSprint {
+  background: var(--accent-muted);
+  color: var(--accent-light);
+}
+
+.selectedSprint:hover {
+  background: var(--accent-muted);
+}
+
+.sprintInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sprintName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sprintNameInput {
+  font-size: 13px;
+  font-family: inherit;
+  padding: 2px 4px;
+  border: 1px solid var(--border-focus);
+  border-radius: var(--radius-sm);
+  background: var(--bg-overlay);
+  color: var(--text-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-muted);
+  min-width: 0;
+  flex: 1;
+}
+
+.statusBadge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.active {
+  background: var(--accent-muted);
+  color: var(--accent-light);
+}
+
+.upcoming {
+  background: var(--bg-overlay);
+  color: var(--text-muted);
+}
+
+.completed {
+  background: var(--bg-overlay);
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.deleteSprintBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.sprintItem:hover .deleteSprintBtn {
+  opacity: 1;
+}
+
+.deleteSprintBtn:hover {
+  color: var(--status-danger);
+}
+
+.backlogItem {
+  margin: 0 8px 8px;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.dropTarget {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--accent-muted);
+}
+
+.confirmText {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

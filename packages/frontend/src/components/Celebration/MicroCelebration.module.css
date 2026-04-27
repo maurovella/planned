@@ -1,0 +1,61 @@
+/* Microburst sparkle: 150–600ms window */
+.sparkleContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 70px;
+  height: 70px;
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  opacity: 0;
+  animation: sparkleOut 450ms ease-out forwards;
+}
+
+/* 8 particles at 45deg intervals, varied colors via nth-child */
+.particle:nth-child(1) { animation-delay: 150ms; --angle: 0deg; --dist: 28px; background: #c9a255; }
+.particle:nth-child(2) { animation-delay: 160ms; --angle: 45deg; --dist: 30px; background: #a3a289; width: 6px; height: 6px; }
+.particle:nth-child(3) { animation-delay: 155ms; --angle: 90deg; --dist: 26px; background: #d5ccab; }
+.particle:nth-child(4) { animation-delay: 170ms; --angle: 135deg; --dist: 32px; background: #c6844e; width: 8px; height: 8px; }
+.particle:nth-child(5) { animation-delay: 165ms; --angle: 180deg; --dist: 27px; background: #c9a255; }
+.particle:nth-child(6) { animation-delay: 180ms; --angle: 225deg; --dist: 30px; background: #d5ccab; width: 6px; height: 6px; }
+.particle:nth-child(7) { animation-delay: 175ms; --angle: 270deg; --dist: 24px; background: #a3a289; }
+.particle:nth-child(8) { animation-delay: 190ms; --angle: 315deg; --dist: 31px; background: #c6844e; width: 8px; height: 8px; }
+
+/* Alternate shapes: odd = circle, even = tiny star (rotated square) */
+.particle:nth-child(even) {
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@keyframes sparkleOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.5);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-0.6 * var(--dist))) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--dist))) scale(0.8);
+  }
+}
+
+/* Alt variant — slightly different particle style */
+.variantAlt .particle {
+  width: 5px;
+  height: 5px;
+  background: var(--status-success);
+}
+

@@ -1,0 +1,81 @@
+/* Checkmark stroke animation: 80–180ms window */
+.checkmarkContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkmarkSvg {
+  width: 20px;
+  height: 20px;
+}
+
+.checkPath {
+  fill: none;
+  stroke: var(--bg-base);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: strokeDraw 100ms ease-out forwards;
+  animation-delay: 80ms;
+}
+
+@keyframes strokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scale pop + glow combined (must be one declaration to avoid override) */
+.animateCombo {
+  animation: popIn 150ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+             glowFade 600ms ease-out forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glowFade {
+  0% {
+    box-shadow: 0 0 16px rgba(201, 162, 85, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(201, 162, 85, 0);
+  }
+}
+
+/* Ring pulse expanding outward from checkbox */
+.ringPulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-light, #d5ccab);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: ringExpand 400ms ease-out forwards;
+}
+
+@keyframes ringExpand {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+    border-color: var(--accent-light, #d5ccab);
+  }
+  100% {
+    width: 36px;
+    height: 36px;
+    opacity: 0;
+    border-color: transparent;
+  }
+}
+

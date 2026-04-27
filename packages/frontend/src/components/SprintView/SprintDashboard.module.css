@@ -1,0 +1,61 @@
+.dashboard {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.subtext {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.burndownBar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.burndownTrack {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-overlay);
+  overflow: hidden;
+}
+
+.burndownIdeal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--border-default);
+  border-radius: 4px;
+}
+
+.burndownActual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 4px;
+  transition: width var(--transition-slow);
+}
+
+.on-track {
+  background: var(--accent);
+}
+
+.behind {
+  background: var(--status-warning);
+}
+
+.burndownLabel {
+  font-size: 10px;
+  color: var(--text-muted);
+}

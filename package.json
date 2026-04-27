@@ -1,0 +1,18 @@
+{
+  "name": "task-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @task-tracker/backend\" \"npm run dev -w @task-tracker/frontend\"",
+    "build": "npm run build -w @task-tracker/shared && npm run build -w @task-tracker/backend && npm run build -w @task-tracker/frontend",
+    "test": "npm test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}

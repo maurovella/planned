@@ -1,0 +1,64 @@
+.selector {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  background: var(--bg-overlay);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.pill:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.active {
+  background: var(--accent);
+  color: var(--bg-base);
+}
+
+.active:hover {
+  background: var(--accent-light);
+  color: var(--bg-base);
+}
+
+.activeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.editInput {
+  outline: none;
+  border: 1px solid var(--border-focus);
+  box-shadow: 0 0 0 2px var(--accent-muted);
+  min-width: 60px;
+  width: 120px;
+  text-align: center;
+  font-family: inherit;
+}
+
+.dropTarget {
+  box-shadow: 0 0 0 2px var(--accent);
+  background: var(--accent-muted);
+  transform: scale(1.05);
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.data/
+.claude/
+.env
+.DS_Store

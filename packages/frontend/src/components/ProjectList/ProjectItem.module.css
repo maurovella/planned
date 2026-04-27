@@ -1,0 +1,47 @@
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.item:hover {
+  background-color: var(--bg-hover);
+}
+
+.selected {
+  background-color: var(--accent-muted);
+}
+
+.selected:hover {
+  background-color: rgba(163, 162, 137, 0.18);
+}
+
+.name {
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.confirmText {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
